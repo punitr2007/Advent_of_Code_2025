@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yoga Study Guide</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Chosen Palette: Warm Neutrals (Stone + Teal) -->
+    <!-- Application Structure Plan: A SPA with a persistent left-hand sidebar navigation. This structure allows the student to quickly jump between the 4 core syllabus units (re-themed as 'Foundations', 'Paths', 'Pillars', 'Practice') without losing context, which is ideal for quick revision and non-linear studying. The 'Home' dashboard provides a high-level overview and quick navigation. -->
+    <!-- Visualization & Content Choices:
+        - Home: 4-card dashboard (HTML/Tailwind). Goal: Navigation. Interaction: Click to navigate. Justification: Familiar, clean entry point for the app.
+        - Foundations (Unit I): Accordion (HTML/JS). Goal: Condense text-heavy info. Interaction: Click to expand/collapse. Justification: Prevents a "wall of text" and allows focused study on one topic at a time.
+        - Paths (Unit II): Interactive Modal Grid (HTML/JS). Goal: Compare 7 yoga types. Interaction: Click card to open a modal pop-up with details. Justification: Engages the user and focuses attention on one yoga path at a time, making them distinct.
+        - Pillars (Unit III): 3-Column Layout (HTML/Tailwind). Goal: Compare 3 core practices. Interaction: N/A (Clarity via layout). Justification: Easy side-by-side comparison of Asana, Pranayama, and Kriya.
+        - Practice (Unit IV): Internal Tabs (HTML/JS). Goal: Organize a diverse topic list. Interaction: Click tab to switch content. Justification: Cleans up the "grab-bag" nature of Unit IV, separating therapies from spiritual practices.
+        - Charts (Chart.js): None. The source syllabus is 100% qualitative and conceptual. No quantitative data is provided to visualize. A chart would be inappropriate and forced.
+    -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .nav-link {
+            display: block;
+            padding: 0.75rem 1rem;
+            border-radius: 0.5rem;
+            font-weight: 500;
+            color: #374151;
+            transition: all 0.2s ease-in-out;
+        }
+        .nav-link:hover {
+            background-color: #f3f4f6;
+            color: #111827;
+        }
+        .nav-link.active {
+            background-color: #ccfbf1;
+            color: #0f766e;
+            font-weight: 600;
+        }
+        .content-section {
+            display: none;
+        }
+        .content-section.active {
+            display: block;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .accordion-header {
+            cursor: pointer;
+        }
+        .accordion-content {
+            display: none;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out;
+        }
+        .tab-btn.active {
+            border-bottom-color: #0d9488;
+            color: #0d9488;
+            font-weight: 600;
+        }
+        .tab-content {
+            display: none;
+        }
+        .tab-content.active {
+            display: block;
+        }
+    </style>
+</head>
+<body class="bg-stone-50 text-stone-800 flex h-screen">
+
+    <nav class="w-64 bg-white p-6 shadow-lg h-full sticky top-0 flex flex-col">
+        <h1 class="text-2xl font-bold text-teal-700 mb-8">Yoga Study Guide</h1>
+        <ul class="space-y-2">
+            <li><a href="#" class="nav-link active" onclick="showSection('home', this)">Home</a></li>
+            <li><a href="#" class="nav-link" onclick="showSection('foundations', this)">Unit I: Foundations</a></li>
+            <li><a href="#" class="nav-link" onclick="showSection('paths', this)">Unit II: Paths of Yoga</a></li>
+            <li><a href="#" class="nav-link" onclick="showSection('pillars', this)">Unit III: Pillars of Practice</a></li>
+            <li><a href="#" class="nav-link" onclick="showSection('practice', this)">Unit IV: Yoga in Practice</a></li>
+        </ul>
+        <div class="mt-auto text-xs text-stone-400">
+            <p>Interactive Study App</p>
+        </div>
+    </nav>
+
+    <main class="flex-1 p-6 md:p-10 overflow-y-auto h-screen">
+
+        <section id="home" class="content-section active">
+            <h2 class="text-4xl font-bold mb-6 text-stone-800">Welcome to Your Study Guide</h2>
+            <p class="text-lg text-stone-700 mb-8 max-w-3xl">This interactive application is designed to help you quickly review all the material from your yoga syllabus for your upcoming test. All the information has been researched and synthesized into these sections. Use the menu on the left to navigate between units, or use these cards for quick access. Good luck!</p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="bg-white p-6 rounded-lg shadow-md hover:shadow-xl transition-shadow duration-300 cursor-pointer" onclick="showSection('foundations', document.querySelector('a[onclick*=\'foundations\']'))">
+                    <h3 class="text-2xl font-semibold text-teal-600 mb-3">Unit I: Foundations</h3>
+                    <p class="text-stone-600">Explore the Origin, Meaning, Philosophy, and core concepts of Meditation.</p>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-md hover:shadow-xl transition-shadow duration-300 cursor-pointer" onclick="showSection('paths', document.querySelector('a[onclick*=\'paths\']'))">
+                    <h3 class="text-2xl font-semibold text-teal-600 mb-3">Unit II: The Paths of Yoga</h3>
+                    <p class="text-stone-600">Discover the classifications of Yoga, including Hatha, Raja, Bhakti, and more.</p>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-md hover:shadow-xl transition-shadow duration-300 cursor-pointer" onclick="showSection('pillars', document.querySelector('a[onclick*=\'pillars\']'))">
+                    <h3 class="text-2xl font-semibold text-teal-600 mb-3">Unit III: Pillars of Practice</h3>
+                    <p class="text-stone-600">Understand the principles and types of Asana, Pranayama, and Kriya.</p>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-md hover:shadow-xl transition-shadow duration-300 cursor-pointer" onclick="showSection('practice', document.querySelector('a[onclick*=\'practice\']'))">
+                    <h3 class="text-2xl font-semibold text-teal-600 mb-3">Unit IV: Yoga in Practice</h3>
+                    <p class="text-stone-600">Learn about Yogic Therapies, Naturopathy, Mantras, Mudras, and more.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="foundations" class="content-section max-w-4xl">
+            <h2 class="text-4xl font-bold mb-6 text-stone-800">Unit I: Foundations</h2>
+            <p class="text-lg text-stone-700 mb-8">This section covers the fundamental concepts of yoga, from its ancient origins to its philosophical underpinnings and the practice of meditation. Click on each topic to expand and read the details.</p>
+            <div class="space-y-4" id="accordion-container">
+                
+                <div class="bg-white rounded-lg shadow-sm border border-stone-200">
+                    <h3 class="accordion-header text-xl font-semibold p-5 flex justify-between items-center w-full">
+                        <span>Origin of Yoga & its Brief Development</span>
+                        <span class="text-teal-500 text-2xl transition-transform duration-300">+</span>
+                    </h3>
+                    <div class="accordion-content p-5 border-t border-stone-200 text-stone-700 space-y-3">
+                        <p>The origin of Yoga dates back over 5,000 years to the Indus-Sarasvati civilization in Northern India. The word 'Yoga' was first mentioned in the Rig Veda, one of the oldest sacred texts.</p>
+                        <ul class="list-disc list-inside space-y-2">
+                            <li><strong>Vedic Period (Pre-Classical):</strong> Yoga's roots are in the Vedas. The focus was on rituals and ceremonies (Yagnas) to connect with the divine. The concept of 'uniting' the material and spiritual worlds was present.</li>
+                            <li><strong>Upanishadic Period:</strong> The Upanishads shifted the focus from external rituals to internal self-inquiry. The idea of sacrificing the 'ego' through self-knowledge and meditation emerged. This is where the core philosophy of yoga began to form.</li>
+                            <li><strong>Classical Period (Patanjali):</strong> Around 200 BCE, Sage Patanjali systemized yoga in his 'Yoga Sutras'. This text is the foundation of 'Raja Yoga' and defines yoga as "Yogas-Chitta-Vritti-Nirodhah" (Yoga is the cessation of the fluctuations of the mind). He outlined the 8-limbed path (Ashtanga Yoga).</li>
+                            <li><strong>Post-Classical Period:</strong> Centuries after Patanjali, yoga masters developed practices to rejuvenate the body and prolong life, primarily Hatha Yoga. This focused on physical postures (Asanas) and breathing techniques (Pranayama) as a means to prepare the body for meditation.</li>
+                            <li><strong>Modern Period:</strong> In the late 19th and early 20th centuries, yoga was introduced to the West by masters like Swami Vivekananda. It has since evolved and adapted, with a strong emphasis on the physical health benefits, while still retaining its core spiritual philosophy.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-lg shadow-sm border border-stone-200">
+                    <h3 class="accordion-header text-xl font-semibold p-5 flex justify-between items-center w-full">
+                        <span>Meaning of Yoga & its Importance</span>
+                        <span class="text-teal-500 text-2xl transition-transform duration-300">+</span>
+                    </h3>
+                    <div class="accordion-content p-5 border-t border-stone-200 text-stone-700 space-y-3">
+                        <p><strong>Meaning:</strong> The word 'Yoga' comes from the Sanskrit root 'Yuj', which means "to unite," "to join," or "to yoke." It signifies the union of the individual consciousness (Jivatma) with the universal consciousness (Paramatma). On a more practical level, it is the union of body, mind, and spirit.</p>
+                        <p><strong>Importance:</strong> The importance of yoga is holistic, benefiting all aspects of a person's life.</p>
+                        <ul class="list-disc list-inside space-y-2">
+                            <li><strong>Physical Importance:</strong> Improves flexibility, strength, balance, and stamina. Enhances organ function, boosts immunity, and corrects posture. Helps in managing chronic ailments like diabetes, high blood pressure, and arthritis.</li>
+                            <li><strong>Mental Importance:</strong> Calms the mind, reduces stress and anxiety. Improves concentration, memory, and clarity of thought. Helps in managing psychological disorders like depression.</li>
+                            <li><strong>Spiritual Importance:</strong> Facilitates self-realization and inner peace. Connects the individual to their higher self and fosters a sense of purpose and harmony.</li>
+                            <li><strong>Social Importance:</strong> Promotes mindfulness and compassion, leading to improved interpersonal relationships and a more harmonious society.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-lg shadow-sm border border-stone-200">
+                    <h3 class="accordion-header text-xl font-semibold p-5 flex justify-between items-center w-full">
+                        <span>Yoga as a Science of Art (Yoga Philosophy)</span>
+                        <span class="text-teal-500 text-2xl transition-transform duration-300">+</span>
+                    </h3>
+                    <div class="accordion-content p-5 border-t border-stone-200 text-stone-700 space-y-3">
+                        <p>Yoga is considered both a science and an art.</p>
+                        <ul class="list-disc list-inside space-y-2">
+                            <li><strong>Yoga as a Science:</strong> It is a practical, methodical, and systematic discipline. It provides techniques (like asana, pranayama, meditation) that have been tested and refined over millennia. The results are observable, repeatable, and verifiable. Just like science, it is based on universal principles and laws (e.g., the law of karma, the principles of breath and energy). It explores the 'inner' world with the same precision that modern science explores the 'outer' world.</li>
+                            <li><strong>Yoga as an Art:</strong> It is an art because it is a creative and intuitive process that is unique to each individual. The way one performs an asana, the quality of one's breath, and the depth of one's meditation are all deeply personal and expressive. It requires sensitivity, awareness, and skill, which are hallmarks of an artist. The practitioner "sculpts" their own consciousness and refines their perceptions. There is no single "right" way; the practice must be adapted to the individual's needs, making it a creative art.</li>
+                        </ul>
+                        <p><strong>Yoga Philosophy:</strong> The core philosophy is based on the 'Shad Darshanas' (Six Philosophies) of India, with Yoga being one of them. It is practical philosophy, aiming to liberate the individual from 'Dukha' (suffering). Key philosophical concepts include Purusha (the 'Seer' or pure consciousness) and Prakriti (the 'Seen' or matter/nature), and the goal is to differentiate between the two to achieve 'Kaivalya' (liberation).</p>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-lg shadow-sm border border-stone-200">
+                    <h3 class="accordion-header text-xl font-semibold p-5 flex justify-between items-center w-full">
+                        <span>Meaning of Meditation, its Types, and Principles</span>
+                        <span class="text-teal-500 text-2xl transition-transform duration-300">+</span>
+                    </h3>
+                    <div class="accordion-content p-5 border-t border-stone-200 text-stone-700 space-y-3">
+                        <p><strong>Meaning:</strong> Meditation (Dhyana) is the seventh limb of Ashtanga Yoga. It is a practice of sustained, effortless concentration on a single point of focus, leading to a state of profound mental clarity and stillness. It is not about *stopping* thoughts, but about *observing* them without attachment, which naturally quietens the mind.</p>
+                        <p><strong>Types of Meditation:</strong></p>
+                        <ul class="list-disc list-inside space-y-2">
+                            <li><strong>Mindfulness Meditation (Vipassana):</strong> Paying attention to the present moment without judgment. This often involves focusing on the breath, bodily sensations, or thoughts as they arise and pass.</li>
+                            <li><strong>Concentrative Meditation (Samatha):</strong> Focusing on a single object, such as a mantra, a candle flame (Trataka), a sound, or the breath. The goal is to develop one-pointedness of mind.</li>
+                            <li><strong>Transcendental Meditation (TM):</strong> A mantra-based technique where a specific mantra is silently repeated to allow the mind to settle into a state of deep rest and awareness.</li>
+                            <li><strong>Loving-Kindness Meditation (Metta):</strong> Cultivating feelings of love, compassion, and goodwill towards oneself and others.</li>
+                            <li><strong>Walking Meditation:</strong> A form of mindfulness practiced while walking, focusing on the sensations of the feet on the ground and the movement of the body.</li>
+                        </ul>
+                        <p><strong>Principles of Meditation:</strong></p>
+                        <ul class="list-disc list-inside space-y-2">
+                            <li><strong>Comfortable & Stable Posture (Asana):</strong> A steady posture (like Sukhasana or Padmasana) with a straight spine is essential. The body must be at ease so it can be forgotten.</li>
+                            <li><strong>Regularity:</strong> Practicing at the same time and place each day creates a positive habit and mental conditioning.</li>
+                            <li><strong>Relaxation:</strong> The practice should be effortless. Trying too hard creates tension. A calm, relaxed approach is key.</li>
+                            <li><strong>Awareness (Mindfulness):</strong> Maintaining a state of non-judgmental observation of whatever arises in the mind.</li>
+                            <li><strong>Single Point of Focus:</strong> Using an "anchor" (like breath, mantra, or image) to gently bring the mind back when it wanders.</li>
+                            <li><strong>Letting Go:</strong> Not getting attached to experiences (good or bad) during meditation. Simply observing and letting them pass.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="paths" class="content-section">
+            <h2 class="text-4xl font-bold mb-6 text-stone-800">Unit II: The Paths of Yoga</h2>
+            <p class="text-lg text-stone-700 mb-8 max-w-3xl">Yoga is a vast field with many paths (margas) to suit different temperaments and personalities. All paths lead to the same goal: union and liberation. Click on each card to learn more about the main classifications.</p>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="yoga-paths-grid">
+            </div>
+        </section>
+
+        <section id="pillars" class="content-section">
+            <h2 class="text-4xl font-bold mb-6 text-stone-800">Unit III: Principles of Yogic Practices</h2>
+            <p class="text-lg text-stone-700 mb-8 max-w-3xl">This unit details the core practices of yoga. While Ashtanga Yoga outlines eight limbs, the practices of Asana, Pranayama, and Kriya are fundamental to most yogic traditions, especially Hatha Yoga. They form the practical pillars for purifying the body and mind.</p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-white p-6 rounded-lg shadow-lg border-t-4 border-teal-500">
+                    <h3 class="text-3xl font-bold text-teal-700 mb-4">Asana</h3>
+                    <div class="space-y-4 text-stone-700">
+                        <div>
+                            <h4 class="font-semibold text-lg text-stone-800">Meaning</h4>
+                            <p>"Sthiram Sukham Asanam" (Patanjali Yoga Sutra 2.46) - An asana is a posture that is steady, stable, and comfortable. It is not just a physical exercise but a state of being where the body is still and the mind is at ease.</p>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-lg text-stone-800">Types of Asanas</h4>
+                            <ul class="list-disc list-inside">
+                                <li><strong>Meditative Asanas:</strong> Postures for prolonged sitting, e.g., Padmasana (Lotus), Siddhasana (Accomplished), Sukhasana (Easy).</li>
+                                <li><strong>Relaxative Asanas:</strong> Postures for relaxation and restoring energy, e.g., Shavasana (Corpse), Makarasana (Crocodile).</li>
+                                <li><strong>Cultural/Corrective Asanas:</strong> Postures that work on the entire body-mind system, improving health, flexibility, and balance. They can be further grouped (e.g., standing, sitting, prone, supine, inversions, twists). Examples: Tadasana, Trikonasana, Bhujangasana, Halasana.</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-lg text-stone-800">Principles of Asana Practice</h4>
+                            <ul class="list-disc list-inside">
+                                <li><strong>Stability (Sthira):</strong> The posture should be firm and steady.</li>
+                                <li><strong>Comfort (Sukha):</strong> There should be no pain or strain. Find ease within the effort.</li>
+                                <li><strong>Breath Awareness:</strong> Synchronize movement with breath. The breath should be smooth, deep, and continuous.</li>
+                                <li><strong>Mindfulness:</strong> Pay full attention to the sensations in the body and the quality of the breath.</li>
+                                <li><strong>Gradual Progression:</strong> Move into and out of postures slowly and mindfully. Do not force the body.</li>
+                                <li><strong>Counter-pose:</strong> Follow a posture with a counter-posture (e.g., a forward bend after a backbend) to restore balance.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white p-6 rounded-lg shadow-lg border-t-4 border-blue-500">
+                    <h3 class="text-3xl font-bold text-blue-700 mb-4">Pranayama</h3>
+                    <div class="space-y-4 text-stone-700">
+                        <div>
+                            <h4 class="font-semibold text-lg text-stone-800">Meaning</h4>
+                            <p>'Prana' (vital life force, breath) + 'Ayama' (to extend, regulate, or control). Pranayama is the science of controlling and extending the breath to influence the flow of prana in the body's energy channels (nadis).</p>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-lg text-stone-800">Types of Pranayama</h4>
+                            <ul class="list-disc list-inside">
+                                <li><strong>Nadi Shodhana (Alternate Nostril):</strong> Purifies the nadis and balances the left/right brain hemispheres.</li>
+                                <li><strong>Kapalabhati (Skull Shining):</strong> A forceful exhalation-based cleansing kriya, often practiced as pranayama. Energizes the mind.</li>
+                                <li><strong>Bhramari (Humming Bee):</strong> Calms the mind, relieves stress and anxiety.</li>
+                                <li><strong>Ujjayi (Victorious Breath):</strong> A gentle, audible breath that heats the body and focuses the mind.</li>
+                                <li><strong>Sheetali/Sitkari (Cooling Breaths):</strong> Cools the body and calms the nervous system.</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-lg text-stone-800">Principles of Pranayama Practice</h4>
+                            <ul class="list-disc list-inside">
+                                <li><strong>Proper Posture:</strong> Must be practiced in a steady, comfortable meditative asana.</li>
+                                <li><strong>No Strain:</strong> The breath should never be forced. Any sign of discomfort or dizziness means one should stop.</li>
+                                <li><strong>Awareness:</strong> Full attention on the flow, sound, and rhythm of the breath.</li>
+                                <li><strong>Empty Stomach:</strong> Best practiced 3-4 hours after a meal.</li>
+                                <li><strong>Guidance:</strong> Learn from a qualified teacher, as incorrect practice can be harmful.</li>
+                                <li><strong>Ratio (Kumbhaka):</strong> The retention of breath (Kumbhaka) should be introduced very gradually and never forced.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white p-6 rounded-lg shadow-lg border-t-4 border-yellow-500">
+                    <h3 class="text-3xl font-bold text-yellow-700 mb-4">Kriya</h3>
+                    <div class="space-y-4 text-stone-700">
+                        <div>
+                            <h4 class="font-semibold text-lg text-stone-800">Meaning</h4>
+                            <p>Kriya means "action" or "cleansing." In Hatha Yoga, this refers to the 'Shatkriyas' (six cleansing techniques) designed to purify the internal organs and body systems, removing toxins and blockages to allow prana to flow freely.</p>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-lg text-stone-800">Types of Kriyas (Shatkriyas)</h4>
+                            <ul class="list-disc list-inside">
+                                <li><strong>Neti (Nasal Cleansing):</strong> Jala Neti (saline water) or Sutra Neti (thread). Cleans the nasal passages.</li>
+                                <li><strong>Dhauti (Internal Cleansing):</strong> Cleansing the digestive tract, e.g., Vamana Dhauti (regurgitative cleansing).</li>
+                                <li><strong>Nauli (Abdominal Churning):</strong> Massaging and strengthening the abdominal organs.</li>
+                                <li><strong>Basti (Yogic Enema):</strong> Cleansing the large intestine.</li>
+                                <li><strong>Kapalabhati (Skull Shining):</strong> Cleansing the frontal sinuses and respiratory tract.</li>
+                                <li><strong>Trataka (Gaze Fixing):</strong> Cleansing the eyes and focusing the mind by gazing at a single point (like a candle flame).</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-lg text-stone-800">Principles of Kriya Practice</h4>
+                            <ul class="list-disc list-inside">
+                                <li><strong>Expert Guidance:</strong> These are powerful techniques and MUST be learned from an experienced teacher.</li>
+                                <li><strong>Purpose:</strong> The primary goal is purification, not exercise.</li>
+                                <li><strong>Timing:</strong> Best practiced in the morning on an empty stomach, before asana or pranayama.</li>
+                                <li><strong>Necessity:</strong> Traditionally, they are only practiced if there is an excess of 'doshas' (imbalances) in the body. A healthy person may not need them regularly.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="practice" class="content-section max-w-5xl">
+            <h2 class="text-4xl font-bold mb-6 text-stone-800">Unit IV: Yoga in Practice</h2>
+            <p class="text-lg text-stone-700 mb-8">This section explores the application of yogic principles in therapies and daily life, including related healing modalities and the importance of prayer, mantras, and mudras.</p>
+            
+            <div class="w-full">
+                <div class="flex border-b border-stone-300 mb-6">
+                    <button class="tab-btn active text-lg p-4 text-stone-600 border-b-2 border-transparent" onclick="showTab('therapies', this)">Therapies & Modern Concepts</button>
+                    <button class="tab-btn text-lg p-4 text-stone-600 border-b-2 border-transparent" onclick="showTab('spiritual', this)">Prayer, Mantras & Mudras</button>
+                </div>
+                
+                <div id="therapies" class="tab-content active space-y-6">
+                    <div class="bg-white p-6 rounded-lg shadow-sm border border-stone-200">
+                        <h3 class="text-2xl font-semibold text-teal-700 mb-3">Yogic Therapies & Modern Concept</h3>
+                        <p class="text-stone-700">Yogic therapy is the application of yogic principles and practices to alleviate health problems and promote holistic healing. It views the human being as a multi-layered system (physical, energetic, mental, emotional, and spiritual). The modern concept of yoga often focuses on its therapeutic benefits, using specific asanas, pranayama, and meditation as a complementary medicine for managing conditions like stress, anxiety, back pain, and chronic diseases.</p>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                        <div class="bg-white p-5 rounded-lg shadow-sm border border-stone-200">
+                            <h4 class="text-xl font-semibold text-teal-600 mb-2">Naturopathy</h4>
+                            <p class="text-stone-700">A system of healing based on the belief in the body's innate ability to heal itself ("vital energy"). It uses natural remedies like diet, fasting, herbs, and exposure to the five elements (earth, water, fire, air, ether) to restore health.</p>
+                        </div>
+                        <div class="bg-white p-5 rounded-lg shadow-sm border border-stone-200">
+                            <h4 class="text-xl font-semibold text-teal-600 mb-2">Hydrotherapy</h4>
+                            <p class="text-stone-700">The use of water (in any form: ice, liquid, steam) to treat disease and maintain health. Practices can include hot/cold compresses, steam baths, and hip baths to stimulate circulation and detoxification.</p>
+                        </div>
+                        <div class="bg-white p-5 rounded-lg shadow-sm border border-stone-200">
+                            <h4 class="text-xl font-semibold text-teal-600 mb-2">Electrotherapy</h4>
+                            <p class="text-stone-700">A modern therapeutic technique using low-level electrical currents to treat pain, muscle-spasms, and promote healing. (Note: This is a modern medical modality, not a traditional yogic practice, but is sometimes grouped with alternative therapies).</p>
+                        </div>
+                        <div class="bg-white p-5 rounded-lg shadow-sm border border-stone-200">
+                            <h4 class="text-xl font-semibold text-teal-600 mb-2">Mesotherapy</h4>
+                            <p class="text-stone-700">A medical technique involving micro-injections of pharmaceuticals, vitamins, or homeopathic preparations into the "mesoderm" (middle layer of skin) to treat localized conditions. (Note: Also a modern medical, not yogic, practice).</p>
+                        </div>
+                        <div class="bg-white p-5 rounded-lg shadow-sm border border-stone-200">
+                            <h4 class="text-xl font-semibold text-teal-600 mb-2">Acupressure</h4>
+                            <p class="text-stone-700">An ancient healing art using fingers to apply pressure to specific "acupoints" on the body. These points are on "meridians" (energy channels), similar to yogic Nadis. Stimulating them releases tension and unblocks the flow of energy (Prana/Chi).</p>
+                        </div>
+                        <div class="bg-white p-5 rounded-lg shadow-sm border border-stone-200">
+                            <h4 class="text-xl font-semibold text-teal-600 mb-2">Acupuncture</h4>
+                            <p class="text-stone-700">Similar to acupressure but uses very thin needles to stimulate the acupoints. It is a key component of Traditional Chinese Medicine (TCM) and works on the same principles of balancing energy flow.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="spiritual" class="tab-content space-y-6">
+                    <div class="bg-white p-6 rounded-lg shadow-sm border border-stone-200">
+                        <h3 class="text-2xl font-semibold text-teal-700 mb-3">Meaning and Importance of Prayer</h3>
+                        <p class="text-stone-700"><strong>Meaning:</strong> Prayer is a humble communication or supplication to a higher power or a divine consciousness. In yoga, it is an act of surrendering the ego (Ishvara Pranidhana) and connecting with the universal intelligence. It can be a prayer of gratitude, petition, or contemplation.</p>
+                        <p class="text-stone-700 mt-2"><strong>Importance:</strong> Prayer cultivates humility, faith, and devotion (Bhakti). It helps to quiet the mind, release anxieties and fears, and instill a sense of peace and interconnectedness. It shifts the focus from "I" and "me" to a larger perspective, fostering a positive mental attitude.</p>
+                    </div>
+
+                    <div class="bg-white p-6 rounded-lg shadow-sm border border-stone-200">
+                        <h3 class="text-2xl font-semibold text-teal-700 mb-3">Psychology of Mantras</h3>
+                        <p class="text-stone-700">A 'Mantra' is a sacred sound, word, or phrase ('Man' = mind, 'Tra' = tool/instrument). It is a "tool for the mind."</p>
+                        <p class="text-stone-700 mt-2"><strong>Psychology:</strong></p>
+                        <ul class="list-disc list-inside text-stone-700 space-y-1">
+                            <li><strong>Focus:</strong> The repetitive chanting (Japa) of a mantra gives the wandering mind a single, simple point of focus. This is the first step of meditation.</li>
+                            <li><strong>Vibration:</strong> Sound creates vibration. Mantras are designed to create specific vibrations in the body and brain, which can alter one's consciousness, calm the nervous system, and release stored emotional blockages.</li>
+                            <li><strong>Neuro-linguistic Effect:</strong> The sound and meaning of the mantra can replace negative or anxious thought patterns with positive, divine ones, effectively "re-programming" the subconscious mind.</li>
+                            <li><strong>Examples:</strong> 'OM' (the primordial sound), 'So-Ham' (I am That), 'Om Namah Shivaya'.</li>
+                        </ul>
+                    </div>
+
+                    <div class="bg-white p-6 rounded-lg shadow-sm border border-stone-200">
+                        <h3 class="text-2xl font-semibold text-teal-700 mb-3">Different Mudras During Prayers</h3>
+                        <p class="text-stone-700">Mudras are symbolic or ritual gestures, usually made with the hands and fingers. They are "seals" or "locks" that guide the flow of prana and have specific effects on the body and mind.</p>
+                        <ul class="list-disc list-inside text-stone-700 space-y-2 mt-2">
+                            <li><strong>Anjali Mudra (Prayer Position):</strong> Palms together at the heart center. Represents reverence, balance, and the union of dualities (right/left, masculine/feminine). Used as a sign of greeting and respect.</li>
+                            <li><strong>Gyan Mudra (Seal of Knowledge):</strong> Tip of the thumb and index finger touch. The other three fingers are straight. This is the most common mudra for meditation. It increases concentration, wisdom, and receptivity.</li>
+                            <li><strong>Dhyana Mudra (Seal of Meditation):</strong> Hands rest in the lap, right hand on top of the left, with thumbs lightly touching. Creates a circuit of energy, promoting deep calm and concentration.</li>
+                            <li><strong>Prana Mudra (Seal of Life):</strong> Tip of the thumb touches the tips of the ring and little fingers. Activates the vital life force, improves vitality, and reduces fatigue.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <div id="yoga-modal" class="fixed inset-0 bg-black bg-opacity-70 backdrop-blur-sm hidden items-center justify-center p-4 z-50" onclick="closeModal()">
+        <div class="bg-white rounded-lg shadow-2xl p-6 md:p-8 max-w-2xl w-full max-h-[90vh] overflow-y-auto" onclick="event.stopPropagation()">
+            <div class="flex justify-between items-center mb-4">
+                <h3 id="modal-title" class="text-3xl font-bold text-teal-700"></h3>
+                <button class="text-stone-500 hover:text-stone-800 text-4xl leading-none" onclick="closeModal()">&times;</button>
+            </div>
+            <div id="modal-content" class="text-stone-700 space-y-3 prose"></div>
+        </div>
+    </div>
+
+    <script>
+        const sections = document.querySelectorAll('.content-section');
+        const navLinks = document.querySelectorAll('.nav-link');
+
+        function showSection(sectionId, clickedLink) {
+            sections.forEach(section => {
+                section.classList.remove('active');
+            });
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+            });
+            
+            document.getElementById(sectionId).classList.add('active');
+            clickedLink.classList.add('active');
+        }
+
+        const yogaPathsData = {
+            "hatha": {
+                title: "Hatha Yoga",
+                content: "<p><strong>'Ha' (Sun) + 'Tha' (Moon).</strong> This is the yoga of physical discipline and balance. It is the most well-known path in the West.</p><p><strong>Core Idea:</strong> Hatha Yoga uses physical postures (Asanas), breathing techniques (Pranayama), and cleansing techniques (Kriyas) to purify the body and mind. The goal is to prepare the body for the deeper states of meditation required in Raja Yoga. It balances the 'solar' (active, masculine) and 'lunar' (receptive, feminine) energies in the body.</p>"
+            },
+            "raja": {
+                title: "Raja Yoga",
+                content: "<p><strong>'The Royal Path' or 'Yoga of the Mind'.</strong> This is the path systemized by Sage Patanjali in the Yoga Sutras.</p><p><strong>Core Idea:</strong> Raja Yoga is concerned with the direct control and mastery of the mind. It provides a comprehensive, 8-limbed path (Ashtanga Yoga) to achieve a state of 'Samadhi' (liberation). It is a scientific, step-by-step approach to stilling the "mind-chatter" (chitta-vrittis).</p>"
+            },
+            "laya": {
+                title: "Laya Yoga",
+                content: "<p><strong>'Yoga of Absorption' or 'Dissolution'.</strong> This path is often associated with Kundalini Yoga.</p><p><strong>Core Idea:</strong> Laya Yoga focuses on dissolving the individual ego and merging with the divine consciousness. It uses practices like meditation, mantras, and visualization to awaken the 'Kundalini' energy (dormant spiritual energy at the base of the spine) and guide it up through the 'Chakras' (energy centers).</p>"
+            },
+            "bhakti": {
+                title: "Bhakti Yoga",
+                content: "<p><strong>'Yoga of Devotion'.</strong> This is the path of love and surrender to a divine power (in any form the practitioner chooses).</p><p><strong>Core Idea:</strong> Bhakti Yoga is for those who are emotional and heart-oriented. It purifies the emotions by channeling them into unconditional love for the divine. Practices include prayer, chanting (Kirtan), rituals, and seeing the divine in all of creation. It is about "loving for the sake of loving."</p>"
+            },
+            "gyan": {
+                title: "Gyan Yoga (Jnana Yoga)",
+                content: "<p><strong>'Yoga of Knowledge' or 'Wisdom'.</strong> This is the most philosophical path, the path of the intellect.</p><p><strong>Core Idea:</strong> Gyan Yoga uses the mind to inquire into its own nature and transcend itself. The practitioner uses self-inquiry (Atma-Vichara) and contemplation, famously expressed by the question "Who am I?". The goal is to realize the true Self (Atman) by negating what it is not ("Neti, Neti" - not this, not this).</p>"
+            },
+            "karma": {
+                title: "Karma Yoga",
+                content: "<p><strong>'Yoga of Action' or 'Selfless Service'.</strong> This path is detailed in the Bhagavad Gita.</p><p><strong>Core Idea:</strong> Karma Yoga is about performing one's duties in the world skillfully and selflessly, without attachment to the results or "fruits" of the action. Every action is done as an offering to the divine. This purifies the ego and leads to liberation from the cycle of action (karma) and reaction.</p>"
+            },
+            "asthang": {
+                title: "Asthanga Yoga",
+                content: "<p><strong>'The Eight-Limbed Path'.</strong> This is the practical framework of Raja Yoga, as defined by Patanjali.</p><p><strong>Core Idea:</strong> It is a complete guide to ethical and spiritual living. The eight limbs are not sequential steps but eight components to be practiced concurrently:</p><ol class='list-decimal list-inside'><li><strong>Yama</strong> (Social ethics: non-violence, truthfulness, etc.)</li><li><strong>Niyama</strong> (Personal observances: purity, contentment, self-study)</li><li><strong>Asana</strong> (Physical postures)</li><li><strong>Pranayama</strong> (Breath control)</li><li><strong>Pratyahara</strong> (Withdrawal of the senses)</li><li><strong>Dharana</strong> (Concentration)</li><li><strong>Dhyana</strong> (Meditation)</li><li><strong>Samadhi</strong> (Liberation, enlightenment)</li></ol>"
+            }
+        };
+
+        const grid = document.getElementById('yoga-paths-grid');
+        Object.keys(yogaPathsData).forEach(key => {
+            const data = yogaPathsData[key];
+            const card = document.createElement('div');
+            card.className = "bg-white p-6 rounded-lg shadow-md hover:shadow-xl transition-shadow duration-300 cursor-pointer";
+            card.setAttribute('onclick', `openModal('${key}')`);
+            card.innerHTML = `<h3 class="text-2xl font-semibold text-teal-600 mb-3">${data.title}</h3><p class="text-stone-600">${data.content.split('</p>')[0].replace('<p>', '').replace('<strong>', '').replace('</strong>', '').substring(0, 100)}...</p>`;
+            grid.appendChild(card);
+        });
+
+        const modal = document.getElementById('yoga-modal');
+        const modalTitle = document.getElementById('modal-title');
+        const modalContent = document.getElementById('modal-content');
+
+        function openModal(key) {
+            const data = yogaPathsData[key];
+            modalTitle.textContent = data.title;
+            modalContent.innerHTML = data.content;
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeModal() {
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            modalTitle.textContent = '';
+            modalContent.innerHTML = '';
+        }
+
+        const accordionContainer = document.getElementById('accordion-container');
+        if (accordionContainer) {
+            accordionContainer.addEventListener('click', function(e) {
+                const header = e.target.closest('.accordion-header');
+                if (!header) return;
+
+                const content = header.nextElementSibling;
+                const icon = header.querySelector('span:last-child');
+                
+                if (content.style.display === 'block') {
+                    content.style.display = 'none';
+                    icon.style.transform = 'rotate(0deg)';
+                } else {
+                    content.style.display = 'block';
+                    icon.style.transform = 'rotate(45deg)';
+                }
+            });
+        }
+
+        const tabBtns = document.querySelectorAll('.tab-btn');
+        const tabContents = document.querySelectorAll('.tab-content');
+
+        function showTab(tabId, clickedBtn) {
+            tabContents.forEach(content => {
+                content.classList.remove('active');
+            });
+            tabBtns.forEach(btn => {
+                btn.classList.remove('active');
+            });
+            
+            document.getElementById(tabId).classList.add('active');
+            clickedBtn.classList.add('active');
+        }
+    </script>
+</body>
+</html>
