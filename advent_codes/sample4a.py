@@ -154,25 +154,19 @@ def mark_forklift():
     for r in range(rows):
         for c in range(colms):
             if grid[r][c] == '@':
-                neighbor_count = 0
-                # Define the 8 directions (Up, Down, Left, Right, Diagonals)
-                # Format is (row_change, col_change)
-                directions = [
+                adjacent_counts = 0
+                positions = [
                     (-1, -1), (-1, 0), (-1, 1),
                     (0, -1),           (0, 1),
                     (1, -1),  (1, 0),  (1, 1)
                 ]
-                # Check all 8 neighbors
-                for r_change, c_change in directions:
-                    neighbor_r = r + r_change
-                    neighbor_c = c + c_change
-                    # BOUNDARY CHECK: Ensure we don't look off the edge of the map
-                    if 0 <= neighbor_r < rows and 0 <= neighbor_c < colms:
-                        # If the neighbor is also a paper roll, count it
-                        if grid[neighbor_r][neighbor_c] == '@':
-                            neighbor_count = neighbor_count + 1
-                # THE RULE: Access only if fewer than 4 neighbors
-                if neighbor_count < 4:
+                for r_change, c_change in positions:
+                    adjacent_r = r + r_change
+                    adjacent_c = c + c_change
+                    if 0 <= adjacent_r < rows and 0 <= adjacent_c < colms:
+                        if grid[adjacent_r][adjacent_c] == '@':
+                            adjacent_counts = adjacent_counts + 1
+                if adjacent_counts < 4:
                     forklifts = forklifts + 1
 
     print(forklifts)

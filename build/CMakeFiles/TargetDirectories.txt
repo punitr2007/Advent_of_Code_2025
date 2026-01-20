@@ -1,0 +1,4 @@
+/home/punit/codes/build/CMakeFiles/BlackHole2D.dir
+/home/punit/codes/build/CMakeFiles/BlackHole3D.dir
+/home/punit/codes/build/CMakeFiles/edit_cache.dir
+/home/punit/codes/build/CMakeFiles/rebuild_cache.dir

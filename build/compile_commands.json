@@ -1,0 +1,12 @@
+[
+{
+  "directory": "/home/punit/codes/build",
+  "command": "/usr/bin/g++-11 -I/home/punit/codes/black_hole -g -std=gnu++17 -o CMakeFiles/BlackHole2D.dir/2D_lensing.cpp.o -c /home/punit/codes/black_hole/2D_lensing.cpp",
+  "file": "/home/punit/codes/black_hole/2D_lensing.cpp"
+},
+{
+  "directory": "/home/punit/codes/build",
+  "command": "/usr/bin/g++-11 -I/home/punit/codes/black_hole -g -std=gnu++17 -o CMakeFiles/BlackHole3D.dir/black_hole.cpp.o -c /home/punit/codes/black_hole/black_hole.cpp",
+  "file": "/home/punit/codes/black_hole/black_hole.cpp"
+}
+]
